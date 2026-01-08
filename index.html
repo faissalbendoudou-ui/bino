@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css" />
+    <title>Document</title>
+</head>
+<body>
+
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shape Calc - جميع الأشكال الهندسية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg-grad-1: #0f172a;
+      --bg-grad-2: #1e293b;
+      --bg-grad-3: #0ea5e9;
+      --primary: #0ea5e9;
+      --secondary: #22c55e;
+      --accent: #f59e0b;
+      --surface: rgba(255, 255, 255, 0.06);
+      --surface-strong: rgba(255, 255, 255, 0.12);
+      --text: #e2e8f0;
+      --text-dim: #94a3b8;
+    }
+    html, body {
+      height: 100%;
+      background: radial-gradient(1200px 600px at 20% 0%, #0b1224, #0f172a) fixed;
+      color: var(--text);
+      font-family: 'Tajawal', system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+      overflow-x: hidden;
+    }
+    /* Ambient animated gradient blobs */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(60px);
+      opacity: 0.25;
+    }
+    .blob {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(14, 165, 233, 0.8), transparent 60%),
+                  radial-gradient(circle at 70% 70%, rgba(34, 197, 94, 0.7), transparent 55%);
+      animation: float 18s ease-in-out infinite;
+      mix-blend-mode: screen;
+    }
+    .blob:nth-child(2) {
+      left: 60%;
+      top: 10%;
+      background: radial-gradient(circle at 70% 20%, rgba(245, 158, 11, 0.8), transparent 60%),
+                  radial-gradient(circle at 20% 80%, rgba(14, 165, 233, 0.7), transparent 55%);
+      animation-delay: -6s;
+    }
+    .blob:nth-child(3) {
+      left: 20%;
+      top: 60%;
+      background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.7), transparent 60%);
+      animation-delay: -12s;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) translateX(0) scale(1); }
+      50% { transform: translateY(-20px) translateX(10px) scale(1.05); }
+    }
+
+    /* Glassy surfaces */
+    .glass {
+      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      border: 1px solid rgba(255,255,255,0.12);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 16px;
+      box-shadow:
+        0 20px 40px rgba(0,0,0,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+    .glass-strong {
+      background: linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.20);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 18px;
+      box-shadow:
+        0 24px 48px rgba(0,0,0,0.45),
+        inset 0 1px 0 rgba(255,255,255,0.12);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: linear-gradient(180deg, rgba(14,165,233,0.25), rgba(14,165,233,0.08));
+      color: white;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-decoration: none;
+      user-select: none;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(14, 165, 233, 0.25);
+      border-color: rgba(14,165,233,0.45);
+    }
+    .btn-secondary {
+      background: linear-gradient(180deg, rgba(34,197,94,0.25), rgba(34,197,94,0.08));
+    }
+    .btn-tertiary {
+      background: linear-gradient(180deg, rgba(245,158,11,0.25), rgba(245,158,11,0.08));
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px dashed rgba(255,255,255,0.25);
+    }
+
+    /* Inputs */
+    .input-group label {
+      color: var(--text-dim);
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .input-group input, .input-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.15);
+      background: rgba(255,255,255,0.06);
+      color: white;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .input-group input::placeholder { color: rgba(255,255,255,0.35); }
+    .input-group input:focus, .input-group select:focus {
+      border-color: rgba(14,165,233,0.65);
+      box-shadow: 0 0 0 3px rgba(14,165,233,0.25);
+      background: rgba(255,255,255,0.08);
+    }
+    .error-text {
+      color: #f87171;
+      font-size: 0.8rem;
+      margin-top: 6px;
+      display: none;
+    }
+
+    /* Cards & badges */
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      border: 1px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.08);
+      color: var(--text-dim);
+    }
+
+    /* Canvas wrapper */
+    .canvas-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(0,0,0,0.25);
+      position: relative;
+    }
+    .canvas-placeholder {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,0.25));
+    }
+
+    /* Steps */
+    .steps { counter-reset: step; }
+    .steps li {
+      position: relative;
+      padding-left: 36px;
+      margin-bottom: 10px;
+    }
+    .steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(14,165,233,0.2);
+      border: 1px solid rgba(14,165,233,0.6);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+    }
+
+    /* Smooth scroll */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 640px) {
+      .blob { width: 280px; height: 280px; }
+      .btn { padding: 10px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient blobs -->
+  <div class="ambient">
+    <div class="blob" style="left: -80px; top: -40px;"></div>
+    <div class="blob"></div>
+    <div class="blob"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="relative z-10">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <div class="glass px-4 sm:px-6 py-3 rounded-xl flex items-center justify-between">
+        <div class="flex items-center gap-4">
+          <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-sky-500 to-emerald-500 flex items-center justify-center shadow-lg">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7z" stroke="white" stroke-width="1.5"/></svg>
+          </div>
+          <div>
+            <div class="text-lg font-bold">Shape Calc</div>
+            <div class="text-xs text-slate-300">حساب مساحة ومحيط الأشكال الهندسية</div>
+          </div>
+        </div>
+        <div class="hidden sm:flex items-center gap-2">
+          <a href="#calc" class="btn">الحاسبة</a>
+          <a href="#visual" class="btn btn-secondary">التصور</a>
+          <a href="#methods" class="btn btn-tertiary">طرق الحساب</a>
+          <a href="#about" class="btn btn-outline">حول</a>
+        </div>
+        <button class="sm:hidden btn" id="menuBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <!-- Mobile menu -->
+      <div id="mobileMenu" class="mt-3 hidden">
+        <div class="glass p-3 rounded-xl flex flex-col gap-2">
+          <a href="#calc" class="btn">الحاسبة</a>
+          <a href="#visual" class="btn btn-secondary">التصور</a>
+          <a href="#methods" class="btn btn-tertiary">طرق الحساب</a>
+          <a href="#about" class="btn btn-outline">حول</a>
+        </div>
+      </div>
+    </nav>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+      <div class="glass-strong p-6 sm:p-8 rounded-2xl relative overflow-hidden">
+        <div class="absolute -top-16 -right-16 w-64 h-64 rounded-full bg-gradient-to-br from-sky-600 to-emerald-600 blur-3xl opacity-20"></div>
+        <div class="relative z-10">
+          <h1 class="text-2xl sm:text-3xl font-bold mb-2">احسب مساحتك ومحيطك بسهولة</h1>
+          <p class="text-slate-300 mb-6">اختر الشكل، أدخل الأبعاد، واحصل على الحل الكامل مع خطوات الحساب وتصور بصري واضح.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="badge">مساحات</span>
+            <span class="badge">محيطات</span>
+            <span class="badge">أطوال نصف قطر</span>
+            <span class="badge">.diagrams</span>
+            <span class="badge"> fullscreen</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <main class="relative z-10">
+    <!-- Calculator Section -->
+    <section id="calc" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Controls -->
+        <div class="glass p-6 rounded-2xl">
+          <div class="flex items-center justify-between mb-4">
+            <div class="text-lg font-semibold">لوحة الإدخال</div>
+            <div class="text-xs text-slate-300">املأ الحقول وانقر احسب</div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="input-group">
+              <label for="shapeSelect">الشكل الهندسي</label>
+              <select id="shapeSelect" class="glass-input">
+                <option value="circle">دائرة</option>
+                <option value="square">مربع</option>
+                <option value="rectangle">مستطيل</option>
+                <option value="triangle">مثلث</option>
+                <option value="parallelogram"> متوازي أضلاع</option>
+                <option value="trapezoid"> شبه منحرف</option>
+                <option value="rhombus"> معين</option>
+                <option value="ellipse"> بيضاوي</option>
+                <option value="ring"> حلقة (حاجز)</option>
+                <option value="regular_polygon"> مضلع منتظم</option>
+                <option value="annulus"> طوق (Annulus)</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label for="unitSelect">الوحدات</label>
+              <select id="unitSelect">
+                <option value="unit">وحدة</option>
+                <option value="px">بكسل</option>
+                <option value="cm">سم</option>
+                <option value="m">متر</option>
+                <option value="km">كيلومتر</option>
+                <option value="in">إنش</option>
+                <option value="ft">قدم</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Dynamic inputs container -->
+          <div id="inputsContainer" class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Inputs rendered here -->
+          </div>
+
+          <div id="errorBox" class="error-text mt-2"></div>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <button id="calcBtn" class="btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M3 12h18M12 3v18" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+              احسب
+            </button>
+            <button id="resetBtn" class="btn btn-outline">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 4v6h6M20 20v-6h-6M5 19A9 9 0 1 0 19 5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+              مسح
+            </button>
+            <button id="shareBtn" class="btn btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 12v8h16v-8M12 16V4M7 9l5-5 5 5" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+              مشاركة
+            </button>
+          </div>
+        </div>
+
+        <!-- Results -->
+        <div class="glass p-6 rounded-2xl">
+          <div class="flex items-center justify-between mb-4">
+            <div class="text-lg font-semibold">النتائج</div>
+            <div id="selectedShapeBadge" class="badge">الشكل: دائرة</div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="glass p-4 rounded-xl">
+              <div class="text-slate-300 text-sm mb-1">مساحة السطح (A)</div>
+              <div id="areaOut" class="text-2xl font-bold text-emerald-300">-</div>
+            </div>
+            <div class="glass p-4 rounded-xl">
+              <div class="text-slate-300 text-sm mb-1">المحيط/الطول (P/C)</div>
+              <div id="perimOut" class="text-2xl font-bold text-sky-300">-</div>
+            </div>
+            <div class="glass p-4 rounded-xl">
+              <div class="text-slate-300 text-sm mb-1">نصف القطر (r/D)</div>
+              <div id="radiusOut" class="text-2xl font-bold text-yellow-300">-</div>
+            </div>
+            <div class="glass p-4 rounded-xl">
+              <div class="text-slate-300 text-sm mb-1">زاوية داخلية (للمنتظم)</div>
+              <div id="angleOut" class="text-2xl font-bold text-indigo-300">-</div>
+            </div>
+          </div>
+
+          <!-- Steps -->
+          <div class="mt-6">
+            <div class="text-slate-300 text-sm mb-2">خطوات الحساب</div>
+            <ol id="stepsList" class="steps text-sm list-decimal pl-5">
+              <li>أدخل الأبعاد المطلوبة</li>
+              <li>اختر الشكل والوحدات</li>
+              <li>اضغط "احسب" لعرض الحل</li>
+            </ol>
+          </div>
+
+          <!-- Small equation preview -->
+          <div class="mt-5 glass p-4 rounded-xl">
+            <div class="text-slate-300 text-sm mb-1">معادلة الحساب</div>
+            <div id="equationOut" class="font-mono text-slate-200">A = ...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visualization & Canvas -->
+    <section id="visual" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+      <div class="glass p-6 rounded-2xl">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div class="text-lg font-semibold">تصور الشكل (Canvas)</div>
+          <div class="flex flex-wrap gap-2">
+            <button id="animateDrawBtn" class="btn btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5v14" stroke="white" stroke-width="2"/></svg>
+              تشغيل الرسم
+            </button>
+            <button id="clearCanvasBtn" class="btn btn-outline">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M9 6l1 12h4l1-12" stroke="white" stroke-width="2"/></svg>
+              مسح الرسم
+            </button>
+            <button id="fullscreenBtn" class="btn btn-tertiary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 4h6v6M14 14h6v6M14 4h6v6M4 14h6v6" stroke="white" stroke-width="2"/></svg>
+              ملء الشاشة
+            </button>
+          </div>
+        </div>
+
+        <div class="canvas-wrap h-[320px] sm:h-[380px]" id="canvasWrap">
+          <canvas id="shapeCanvas"></canvas>
+          <div id="canvasPlaceholder" class="canvas-placeholder">الرسم سيظهر هنا بعد الإدخال</div>
+        </div>
+
+        <div class="mt-4 text-xs text-slate-400">
+          ملاحظة: الرسم توضيحي فقط، بالتحديد القريب لنسب المساحة والمحيط. بعض الأشكال مثل البيضاوي تستخدم تقريبات.
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D Visualization (Three.js + D3) -->
+    <section id="threeD" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+      <div class="glass p-6 rounded-2xl">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div class="text-lg font-semibold">تصور ثلاثي الأبعاد (Three.js)</div>
+          <div class="flex flex-wrap gap-2">
+            <button id="start3DBtn" class="btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 3l9 5-9 5-9-5 9-5zM3 14l9 5 9-5" stroke="white" stroke-width="2"/></svg>
+              إنشاء مجسم
+            </button>
+            <button id="stop3DBtn" class="btn btn-outline">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M6 6h12v12H6z" stroke="white" stroke-width="2"/></svg>
+              إيقاف
+            </button>
+          </div>
+        </div>
+
+        <div class="canvas-wrap h-[340px] sm:h-[400px]" id="threeWrap">
+          <div id="threeCanvas" style="width:100%;height:100%;"></div>
+          <div id="threePlaceholder" class="canvas-placeholder">انقر "إنشاء مجسم" لرؤية التمثال</div>
+        </div>
+
+        <div class="mt-4 text-xs text-slate-400">
+          يظهر مجسم بسيط مرتبط بالشكل المختار: كروي، مكعب، أسطوانة، أو متوازي أضلاع. يستخدم Three.js للعرض و D3.js لقياس بيانات التصميم.
+        </div>
+      </div>
+    </section>
+
+    <!-- Methods & Formulas -->
+    <section id="methods" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+      <div class="glass p-6 rounded-2xl">
+        <div class="text-lg font-semibold mb-4">طرق الحساب للمDifferent الأشكال</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="glass p-4 rounded-xl">
+            <div class="font-bold mb-2">دائرة</div>
+            <ul class="steps text-sm">
+              <li>مساحة: A = π × r²</li>
+              <li>محيط: P = 2 × π × r</li>
+            </ul>
+          </div>
+          <div class="glass p-4 rounded-xl">
+            <div class="font-bold mb-2">مربع</div>
+            <ul class="steps text-sm">
+              <li>مساحة: A = a²</li>
+              <li>محيط: P = 4 × a</li>
+            </ul>
+          </div>
+          <div class="glass p-4 rounded-xl">
+            <div class="font-bold mb-2">مستطيل</div>
+            <ul class="steps text-sm">
+              <li>مساحة: A = L × W</li>
+              <li>محيط: P = 2 × (L + W)</li>
+            </ul>
+          </div>
+          <div class="glass p-4 rounded-xl">
+            <div class="font-bold mb-2">مثلث</div>
+            <ul class="steps text-sm">
+              <li>مساحة: A = (B × H) / 2</li>
+              <li>محيط: P = a + b + c</li>
+            </ul>
+          </div>
+          <div class="glass p-4 rounded-xl">
+            <div class="font-bold mb-2">متوازي أضلاع</div>
+            <ul class="steps text-sm">
+              <li>مساحة: A = B × H</li>
+              <li>محيط: P = 2 × (a + b)</li>
+            </ul>
+          </div>
+          <div class="glass p-4 rounded-xl">
+            <div class="font-bold mb-2">شبه منحرف</div>
+            <ul class="steps text-sm">
+              <li>مساحة: A = ((a + b) / 2) × H</li>
+              <li>محيط: P = a + b + c + d</li>
+            </ul>
+          </div>
+          <div class="glass p-4 rounded-xl">
+            <div class="font-bold mb-2">معين</div>
+            <ul class="steps text-sm">
+              <li>مساحة: A = (d1 × d2) / 2</li>
+              <li>محيط: P = 4 × s</li>
+            </ul>
+          </div>
+          <div class="glass p-4 rounded-xl">
+            <div class="font-bold mb-2">بيضاوي</div>
+            <ul class="steps text-sm">
+              <li>مساحة: A = π × a × b</li>
+              <li>محيط تقريبي: P ≈ π × [3(a + b) - √((3a + b)(a + 3b))]</li>
+            </ul>
+          </div>
+          <div class="glass p-4 rounded-xl">
+            <div class="font-bold mb-2">حلقة/طوق (Annulus)</div>
+            <ul class="steps text-sm">
+              <li>مساحة: A = π × (R² - r²)</li>
+              <li>طول خارجي: C_outer = 2πR</li>
+              <li>طول داخلي: C_inner = 2πr</li>
+            </ul>
+          </div>
+          <div class="glass p-4 rounded-xl">
+            <div class="font-bold mb-2">مضلع منتظم</div>
+            <ul class="steps text-sm">
+              <li>مساحة: A = (n × s²) / (4 × tan(π/n))</li>
+              <li>محيط: P = n × s</li>
+              <li>الزاوية الداخلية: α = (n - 2) × 180 / n</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / FAQ -->
+    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 mb-16">
+      <div class="glass p-6 rounded-2xl">
+        <div class="text-lg font-semibold mb-4">حول الأداة</div>
+        <div class="text-sm text-slate-300 space-y-2">
+          <p>تم تصميم هذه الصفحة لمساعدتك في حساب مساحات ومحيطات الأشكال الهندسية المختلفة بدقة وسهولة. يمكنك اختيار الشكل، إدخال الأبعاد، ورؤية خطوات الحل مباشرة.</p>
+          <ul class="list-disc pl-6">
+            <li>دعم الوحدات المتعددة</li>
+            <li>تصور بصري ورسم توضيحي</li>
+            <li>تصور ثلاثي الأبعاد باستخدام Three.js</li>
+            <li>تصميم سريع الاستجابة ومناسب للجوال</li>
+            <li>معادلات واضحة وخطوات حسابية مرتبة</li>
+          </ul>
+          <p class="mt-2 text-slate-400">نصائح: تأكد من إدخال قيم موجبة. لشكل مثلث، يمكن استخدام القاعدة والارتفاع أو أضلاع الحالة الخاصة (مثلث متساوي الأضلاع).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Three.js & D3 libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+
+  <script>
+    // Global state
+    const state = {
+      shape: 'circle',
+      unit: 'unit',
+      inputs: {},
+      result: null
+    };
+
+    // Shape definitions with dynamic inputs
+    const SHAPES = {
+      circle: {
+        label: 'دائرة',
+        inputs: [
+          { key: 'r', label: 'نصف القطر (r)', type: 'number', min: 0, step: 'any', placeholder: 'مثال: 5' },
+        ],
+        calc: (inp, u) => {
+          const r = Number(inp.r);
+          if (r <= 0) throw new Error('نصف القطر يجب أن يكون أكبر من الصفر');
+          const A = Math.PI * r * r;
+          const P = 2 * Math.PI * r;
+          return {
+            area: A,
+            perimeter: P,
+            radius: r,
+            angle: null,
+            equation: `A = π × r²\nP = 2 × π × r\n\nA = π × ${r}² = ${A.toFixed(4)}\nP = 2 × π × ${r} = ${P.toFixed(4)}`,
+            steps: [
+              `نصف القطر r = ${r}`,
+              `مساحة: A = π × r² = π × ${r}² = ${A.toFixed(4)}`,
+              `محيط: P = 2 × π × r = 2 × π × ${r} = ${P.toFixed(4)}`
+            ]
+          };
+        }
+      },
+      square: {
+        label: 'مربع',
+        inputs: [
+          { key: 'a', label: 'الطول (a)', type: 'number', min: 0, step: 'any' },
+        ],
+        calc: (inp) => {
+          const a = Number(inp.a);
+          if (a <= 0) throw new Error('الطول يجب أن يكون أكبر من الصفر');
+          const A = a * a;
+          const P = 4 * a;
+          return {
+            area: A,
+            perimeter: P,
+            radius: null,
+            angle: 90,
+            equation: `A = a²\nP = 4a\n\nA = ${a}² = ${A.toFixed(4)}\nP = 4 × ${a} = ${P.toFixed(4)}`,
+            steps: [
+              `الطول a = ${a}`,
+              `مساحة: A = a² = ${A.toFixed(4)}`,
+              `محيط: P = 4a = ${P.toFixed(4)}`
+            ]
+          };
+        }
+      },
+      rectangle: {
+        label: 'مستطيل',
+        inputs: [
+          { key: 'L', label: 'الطول (L)', type: 'number', min: 0, step: 'any' },
+          { key: 'W', label: 'العرض (W)', type: 'number', min: 0, step: 'any' },
+        ],
+        calc: (inp) => {
+          const L = Number(inp.L), W = Number(inp.W);
+          if (L <= 0 || W <= 0) throw new Error('الإبعاد يجب أن تكون أكبر من الصفر');
+          const A = L * W;
+          const P = 2 * (L + W);
+          return {
+            area: A,
+            perimeter: P,
+            radius: null,
+            angle: 90,
+            equation: `A = L × W\nP = 2 × (L + W)\n\nA = ${L} × ${W} = ${A.toFixed(4)}\nP = 2 × (${L} + ${W}) = ${P.toFixed(4)}`,
+            steps: [
+              `الطول L = ${L}, العرض W = ${W}`,
+              `مساحة: A = L × W = ${A.toFixed(4)}`,
+              `محيط: P = 2 × (L + W) = ${P.toFixed(4)}`
+            ]
+          };
+        }
+      },
+      triangle: {
+        label: 'مثلث',
+        inputs: [
+          { key: 'B', label: 'القاعدة (B)', type: 'number', min: 0, step: 'any' },
+          { key: 'H', label: 'الارتفاع (H)', type: 'number', min: 0, step: 'any' },
+          { key: 'sides', label: 'الأضلاع (اختياري: a,b,c)', type: 'text', placeholder: 'مثال: 3,4,5' }
+        ],
+        calc: (inp) => {
+          const B = Number(inp.B), H = Number(inp.H);
+          if (B <= 0 || H <= 0) throw new Error('القاعدة والارتفاع يجب أن يكونا أكبر من الصفر');
+          const A = (B * H) / 2;
+          let P = null;
+          let steps = [
+            `القاعدة B = ${B}, الارتفاع H = ${H}`,
+            `مساحة: A = (B × H) / 2 = (${B} × ${H}) / 2 = ${A.toFixed(4)}`
+          ];
+          if (inp.sides && inp.sides.trim().length > 0) {
+            const parts = inp.sides.split(',').map(x => Number(x.trim())).filter(x => !isNaN(x) && x > 0);
+            if (parts.length === 3) {
+              P = parts[0] + parts[1] + parts[2];
+              steps.push(`الأضلاع: ${parts.join(' + ')} = ${P.toFixed(4)}`);
+            }
+          } else {
+            steps.push('للحصول على المحيط، أدخل الأضلاع a,b,c');
+          }
+          return {
+            area: A,
+            perimeter: P,
+            radius: null,
+            angle: null,
+            equation: `A = (B × H) / 2\n\nA = (${B} × ${H}) / 2 = ${A.toFixed(4)}`,
+            steps
+          };
+        }
+      },
+      parallelogram: {
+        label: 'متوازي أضلاع',
+        inputs: [
+          { key: 'B', label: 'القاعدة (B)', type: 'number', min: 0, step: 'any' },
+          { key: 'H', label: 'الارتفاع (H)', type: 'number', min: 0, step: 'any' },
+          { key: 'a', label: 'الضلوع (a, b)', type: 'text', placeholder: 'مثال: 6,8' },
+        ],
+        calc: (inp) => {
+          const B = Number(inp.B), H = Number(inp.H);
+          if (B <= 0 || H <= 0) throw new Error('الإبعاد يجب أن تكون أكبر من الصفر');
+          const A = B * H;
+          let P = null;
+          let steps = [
+            `القاعدة B = ${B}, الارتفاع H = ${H}`,
+            `مساحة: A = B × H = ${B} × ${H} = ${A.toFixed(4)}`
+          ];
+          if (inp.a && inp.a.includes(',')) {
+            const parts = inp.a.split(',').map(x => Number(x.trim())).filter(x => !isNaN(x) && x > 0);
+            if (parts.length >= 2) {
+              P = 2 * (parts[0] + parts[1]);
+              steps.push(`الضلوع: ${parts[0]} و ${parts[1]} → المحيط P = 2 × (${parts[0]} + ${parts[1]}) = ${P.toFixed(4)}`);
+            }
+          } else {
+            steps.push('أدخل ضلوع (a, b) للمحيط');
+          }
+          return {
+            area: A,
+            perimeter: P,
+            radius: null,
+            angle: null,
+            equation: `A = B × H\n\nA = ${B} × ${H} = ${A.toFixed(4)}`,
+            steps
+          };
+        }
+      },
+      trapezoid: {
+        label: 'شبه منحرف',
+        inputs: [
+          { key: 'a', label: 'القاعدة العلوية (a)', type: 'number', min: 0, step: 'any' },
+          { key: 'b', label: 'القاعدة السفلية (b)', type: 'number', min: 0, step: 'any' },
+          { key: 'H', label: 'الارتفاع (H)', type: 'number', min: 0, step: 'any' },
+          { key: 'sides', label: 'الأضلاع (c, d)', type: 'text', placeholder: 'مثال: 3,4' },
+        ],
+        calc: (inp) => {
+          const a = Number(inp.a), b = Number(inp.b), H = Number(inp.H);
+          if (a <= 0 || b <= 0 || H <= 0) throw new Error('الإبعاد يجب أن تكون أكبر من الصفر');
+          const A = ((a + b) / 2) * H;
+          let P = null;
+          let steps = [
+            `القاعدة العلوية a = ${a}, القاعدة السفلية b = ${b}, الارتفاع H = ${H}`,
+            `مساحة: A = ((a + b) / 2) × H = ((${a} + ${b}) / 2) × ${H} = ${A.toFixed(4)}`
+          ];
+          if (inp.sides && inp.sides.includes(',')) {
+            const parts = inp.sides.split(',').map(x => Number(x.trim())).filter(x => !isNaN(x) && x > 0);
+            if (parts.length >= 2) {
+              P = a + b + parts[0] + parts[1];
+              steps.push(`الأضلاع: ${a} + ${b} + ${parts[0]} + ${parts[1]} = ${P.toFixed(4)}`);
+            }
+          } else {
+            steps.push('أدخل الأضلاع c و d للمحيط');
+          }
+          return {
+            area: A,
+            perimeter: P,
+            radius: null,
+            angle: null,
+            equation: `A = ((a + b) / 2) × H\n\nA = ((${a} + ${b}) / 2) × ${H} = ${A.toFixed(4)}`,
+            steps
+          };
+        }
+      },
+      rhombus: {
+        label: 'معين',
+        inputs: [
+          { key: 'd1', label: 'القطار الأول (d1)', type: 'number', min: 0, step: 'any' },
+          { key: 'd2', label: 'القطار الثاني (d2)', type: 'number', min: 0, step: 'any' },
+          { key: 's', label: 'الطول (s) - اختياري', type: 'number', min: 0, step: 'any' },
+        ],
+        calc: (inp) => {
+          const d1 = Number(inp.d1), d2 = Number(inp.d2);
+          if (d1 <= 0 || d2 <= 0) throw new Error('الأقطار يجب أن تكون أكبر من الصفر');
+          const A = (d1 * d2) / 2;
+          let P = null;
+          let steps = [
+            `القطار d1 = ${d1}, d2 = ${d2}`,
+            `مساحة: A = (d1 × d2) / 2 = (${d1} × ${d2}) / 2 = ${A.toFixed(4)}`
+          ];
+          if (inp.s && Number(inp.s) > 0) {
+            const s = Number(inp.s);
+            P = 4 * s;
+            steps.push(`الطول s = ${s} → المحيط P = 4 × s = ${P.toFixed(4)}`);
+          } else {
+            steps.push('أدخل الطول s للمحيط');
+          }
+          return {
+            area: A,
+            perimeter: P,
+            radius: null,
+            angle: null,
+            equation: `A = (d1 × d2) / 2\n\nA = (${d1} × ${d2}) / 2 = ${A.toFixed(4)}`,
+            steps
+          };
+        }
+      },
+      ellipse: {
+        label: 'بيضاوي',
+        inputs: [
+          { key: 'a', label: 'نصف المحور الكبير (a)', type: 'number', min: 0, step: 'any' },
+          { key: 'b', label: 'نصف المحور الصغير (b)', type: 'number', min: 0, step: 'any' },
+        ],
+        calc: (inp) => {
+          const a = Number(inp.a), b = Number(inp.b);
+          if (a <= 0 || b <= 0) throw new Error('نصف المحورين يجب أن يكونا أكبر من الصفر');
+          const A = Math.PI * a * b;
+          const P = Math.PI * (3 * (a + b) - Math.sqrt((3 * a + b) * (a + 3 * b))); // Ramanujan approximation
+          return {
+            area: A,
+            perimeter: P,
+            radius: null,
+            angle: null,
+            equation: `A = π × a × b\nP ≈ π × [3(a + b) - √((3a + b)(a + 3b))]\n\nA = π × ${a} × ${b} = ${A.toFixed(4)}\nP ≈ ${P.toFixed(4)} (تقريبي)`,
+            steps: [
+              `نصف المحور الكبير a = ${a}, الصغير b = ${b}`,
+              `مساحة: A = π × a × b = ${A.toFixed(4)}`,
+              `محيط تقريبي: P ≈ ${P.toFixed(4)}`
+            ]
+          };
+        }
+      },
+      ring: {
+        label: 'حلقة (حاجز)',
+        inputs: [
+          { key: 'R', label: 'نصف قطر خارجي (R)', type: 'number', min: 0, step: 'any' },
+          { key: 'r', label: 'نصف قطر داخلي (r)', type: 'number', min: 0, step: 'any' },
+        ],
+        calc: (inp) => {
+          const R = Number(inp.R), r = Number(inp.r);
+          if (R <= 0 || r <= 0 || r >= R) throw new Error('R > r > 0');
+          const A = Math.PI * (R * R - r * r);
+          const C_outer = 2 * Math.PI * R;
+          const C_inner = 2 * Math.PI * r;
+          return {
+            area: A,
+            perimeter: { outer: C_outer, inner: C_inner },
+            radius: { R, r },
+            angle: null,
+            equation: `A = π × (R² - r²)\nC_outer = 2πR\nC_inner = 2πr\n\nA = π × (${R}² - ${r}²) = ${A.toFixed(4)}`,
+            steps: [
+              `R = ${R}, r = ${r}`,
+              `مساحة: A = π × (${R}² - ${r}²) = ${A.toFixed(4)}`,
+              `المحيط الخارجي: C_o = 2πR = ${C_outer.toFixed(4)}`,
+              `المحيط الداخلي: C_i = 2πr = ${C_inner.toFixed(4)}`
+            ]
+          };
+        }
+      },
+      regular_polygon: {
+        label: 'مضلع منتظم',
+        inputs: [
+          { key: 'n', label: 'عدد الأضلاع (n >= 3)', type: 'number', min: 3, step: 1 },
+          { key: 's', label: 'الطول (s)', type: 'number', min: 0, step: 'any' },
+        ],
+        calc: (inp) => {
+          const n = Math.round(Number(inp.n));
+          const s = Number(inp.s);
+          if (n < 3) throw new Error('عدد الأضلاع يجب أن يكون 3 أو أكثر');
+          if (s <= 0) throw new Error('الطول يجب أن يكون أكبر من الصفر');
+          const A = (n * s * s) / (4 * Math.tan(Math.PI / n));
+          const P = n * s;
+          const alpha = (n - 2) * 180 / n;
+          return {
+            area: A,
+            perimeter: P,
+            radius: null,
+            angle: alpha,
+            equation: `A = (n × s²) / (4 × tan(π/n))\nP = n × s\nα = (n - 2) × 180 / n\n\nA = (${n} × ${s}²) / (4 × tan(π/${n})) = ${A.toFixed(4)}`,
+            steps: [
+              `عدد الأضلاع n = ${n}, الطول s = ${s}`,
+              `مساحة: A = (n × s²) / (4 × tan(π/n)) = ${A.toFixed(4)}`,
+              `محيط: P = n × s = ${P.toFixed(4)}`,
+              `الزاوية الداخلية: α = ${alpha.toFixed(2)}°`
+            ]
+          };
+        }
+      },
+      annulus: {
+        label: 'طوق (Annulus)',
+        inputs: [
+          { key: 'R', label: 'نصف قطر خارجي (R)', type: 'number', min: 0, step: 'any' },
+          { key: 'r', label: 'نصف قطر داخلي (r)', type: 'number', min: 0, step: 'any' },
+        ],
+        calc: (inp) => {
+          const R = Number(inp.R), r = Number(inp.r);
+          if (R <= 0 || r <= 0 || r >= R) throw new Error('R > r > 0');
+          const A = Math.PI * (R * R - r * r);
+          const C_outer = 2 * Math.PI * R;
+          const C_inner = 2 * Math.PI * r;
+          return {
+            area: A,
+            perimeter: { outer: C_outer, inner: C_inner },
+            radius: { R, r },
+            angle: null,
+            equation: `A = π × (R² - r²)\nC_outer = 2πR\nC_inner = 2πr\n\nA = π × (${R}² - ${r}²) = ${A.toFixed(4)}`,
+            steps: [
+              `R = ${R}, r = ${r}`,
+              `مساحة: A = π × (${R}² - ${r}²) = ${A.toFixed(4)}`,
+              `المحيط الخارجي: C_o = 2πR = ${C_outer.toFixed(4)}`,
+              `المحيط الداخلي: C_i = 2πr = ${C_inner.toFixed(4)}`
+            ]
+          };
+        }
+      }
+    };
+
+    // UI builders
+    const inputsContainer = document.getElementById('inputsContainer');
+    const shapeSelect = document.getElementById('shapeSelect');
+    const unitSelect = document.getElementById('unitSelect');
+    const calcBtn = document.getElementById('calcBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const shareBtn = document.getElementById('shareBtn');
+    const errorBox = document.getElementById('errorBox');
+    const selectedShapeBadge = document.getElementById('selectedShapeBadge');
+
+    const areaOut = document.getElementById('areaOut');
+    const perimOut = document.getElementById('perimOut');
+    const radiusOut = document.getElementById('radiusOut');
+    const angleOut = document.getElementById('angleOut');
+    const stepsList = document.getElementById('stepsList');
+    const equationOut = document.getElementById('equationOut');
+
+    // Canvas elements
+    const shapeCanvas = document.getElementById('shapeCanvas');
+    const canvasWrap = document.getElementById('canvasWrap');
+    const canvasPlaceholder = document.getElementById('canvasPlaceholder');
+    const animateDrawBtn = document.getElementById('animateDrawBtn');
+    const clearCanvasBtn = document.getElementById('clearCanvasBtn');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+
+    // Three.js elements
+    const threeCanvasContainer = document.getElementById('threeCanvas');
+    const threePlaceholder = document.getElementById('threePlaceholder');
+    const start3DBtn = document.getElementById('start3DBtn');
+    const stop3DBtn = document.getElementById('stop3DBtn');
+
+    // Menu
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    // Mobile menu toggle
+    menuBtn?.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Build dynamic inputs
+    function renderInputs() {
+      const shape = SHAPES[state.shape];
+      selectedShapeBadge.textContent = `الشكل: ${shape.label}`;
+      inputsContainer.innerHTML = '';
+      state.inputs = {};
+      shape.inputs.forEach(item => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'input-group';
+        const label = document.createElement('label');
+        label.textContent = item.label;
+        label.setAttribute('for', `inp_${item.key}`);
+        const input = document.createElement('input');
+        input.id = `inp_${item.key}`;
+        input.type = item.type || 'number';
+        if (item.step) input.step = item.step;
+        if (item.min !== undefined) input.min = item.min;
+        if (item.placeholder) input.placeholder = item.placeholder;
+        input.addEventListener('input', (e) => {
+          state.inputs[item.key] = e.target.value;
+          if (errorBox) {
+            errorBox.style.display = 'none';
+            errorBox.textContent = '';
+          }
+        });
+        wrapper.appendChild(label);
+        wrapper.appendChild(input);
+        inputsContainer.appendChild(wrapper);
+      });
+      // Reset outputs
+      resetOutputs();
+      // Clear canvas
+      clearCanvas();
+      // Stop 3D
+      stopThree();
+    }
+
+    function resetOutputs() {
+      areaOut.textContent = '-';
+      perimOut.textContent = '-';
+      radiusOut.textContent = '-';
+      angleOut.textContent = '-';
+      equationOut.textContent = 'A = ...';
+      stepsList.innerHTML = `
+        <li>أدخل الأبعاد المطلوبة</li>
+        <li>اختر الشكل والوحدات</li>
+        <li>اضغط "احسب" لعرض الحل</li>
+      `;
+      state.result = null;
+    }
+
+    // Validation helper
+    function validateInputs(shapeKey, inputs) {
+      const shape = SHAPES[shapeKey];
+      if (!shape) return 'Shape not found.';
+      // Basic: ensure all fields have values (except optional)
+      for (const def of shape.inputs) {
+        const val = inputs[def.key];
+        if (!val && val !== 0) return `الحقل "${def.label}" مطلوب.`;
+        if (def.type === 'number') {
+          const num = Number(val);
+          if (isNaN(num)) return `"${def.label}" يجب أن يكون رقماً.`;
+          if (def.min !== undefined && num < def.min) return `"${def.label}" يجب أن تكون ≥ ${def.min}.`;
+        }
+      }
+      return null;
+    }
+
+    // Format unit suffix
+    function unitSuffix() {
+      const u = state.unit;
+      if (u === 'unit') return '';
+      if (u === 'px') return ' px';
+      if (u === 'cm') return ' cm';
+      if (u === 'm') return ' m';
+      if (u === 'km') return ' km';
+      if (u === 'in') return ' in';
+      if (u === 'ft') return ' ft';
+      return '';
+    }
+
+    // Calculate handler
+    function handleCalculate() {
+      errorBox.style.display = 'none';
+      errorBox.textContent = '';
+      try {
+        const err = validateInputs(state.shape, state.inputs);
+        if (err) {
+          errorBox.textContent = err;
+          errorBox.style.display = 'block';
+          return;
+        }
+        const shape = SHAPES[state.shape];
+        const res = shape.calc(state.inputs, state.unit);
+        state.result = res;
+        // Render outputs
+        const su = unitSuffix();
+        if (state.shape === 'ring' || state.shape === 'annulus') {
+          areaOut.textContent = `${formatNum(res.area)}${su}²`;
+          perimOut.textContent = `C_out: ${formatNum(res.perimeter.outer)}${su}, C_in: ${formatNum(res.perimeter.inner)}${su}`;
+          radiusOut.textContent = `R: ${formatNum(res.radius.R)}${su}, r: ${formatNum(res.radius.r)}${su}`;
+        } else {
+          areaOut.textContent = `${formatNum(res.area)}${su}²`;
+          perimOut.textContent = res.perimeter ? `${formatNum(res.perimeter)}${su}` : '-';
+          radiusOut.textContent = res.radius ? (typeof res.radius === 'object' ? `R:${formatNum(res.radius.R)} r:${formatNum(res.radius.r)}${su}` : `${formatNum(res.radius)}${su}`) : '-';
+        }
+        angleOut.textContent = res.angle ? `${formatNum(res.angle)}°` : '-';
+        equationOut.textContent = res.equation;
+        // Steps
+        stepsList.innerHTML = '';
+        (res.steps || []).forEach(s => {
+          const li = document.createElement('li');
+          li.textContent = s;
+          stepsList.appendChild(li);
+        });
+        // Draw
+        drawCanvas();
+      } catch (e) {
+        errorBox.textContent = e.message || 'حدث خطأ أثناء الحساب.';
+        errorBox.style.display = 'block';
+      }
+    }
+
+    function formatNum(n) {
+      if (typeof n === 'number') {
+        return Number.isInteger(n) ? n.toString() : n.toFixed(4);
+      }
+      return '-';
+    }
+
+    // Reset handler
+    function handleReset() {
+      state.inputs = {};
+      shapeSelect.value = 'circle';
+      unitSelect.value = 'unit';
+      state.shape = 'circle';
+      state.unit = 'unit';
+      renderInputs();
+      clearCanvas();
+      stopThree();
+    }
+
+    // Share handler (URL state)
+    function handleShare() {
+      const params = new URLSearchParams();
+      params.set('shape', state.shape);
+      params.set('unit', state.unit);
+      Object.entries(state.inputs).forEach(([k, v]) => params.set(k, v));
+      const url = `${location.origin}${location.pathname}?${params.toString()}`;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(url).then(() => {
+          alert('تم نسخ الرابط: ' + url);
+        }).catch(() => {
+          prompt('انسخ الرابط:', url);
+        });
+      } else {
+        prompt('انسخ الرابط:', url);
+      }
+    }
+
+    // Load from URL on start
+    function loadFromURL() {
+      const params = new URLSearchParams(location.search);
+      const shape = params.get('shape');
+      const unit = params.get('unit');
+      if (shape && SHAPES[shape]) {
+        state.shape = shape;
+        shapeSelect.value = shape;
+      }
+      if (unit) {
+        state.unit = unit;
+        unitSelect.value = unit;
+      }
+      renderInputs();
+      // Fill inputs if present
+      const shapeDef = SHAPES[state.shape];
+      let filled = false;
+      shapeDef.inputs.forEach(def => {
+        const val = params.get(def.key);
+        if (val !== null) {
+          const el = document.getElementById(`inp_${def.key}`);
+          if (el) {
+            el.value = val;
+            state.inputs[def.key] = val;
+            filled = true;
+          }
+        }
+      });
+      if (filled) handleCalculate();
+    }
+
+    // Canvas Drawing (2D)
+    let drawAnimId = null;
+
+    function resizeCanvas() {
+      const rect = canvasWrap.getBoundingClientRect();
+      shapeCanvas.width = rect.width;
+      shapeCanvas.height = rect.height;
+    }
+
+    function clearCanvas() {
+      resizeCanvas();
+      const ctx = shapeCanvas.getContext('2d');
+      ctx.clearRect(0, 0, shapeCanvas.width, shapeCanvas.height);
+      canvasPlaceholder.style.display = 'grid';
+      if (drawAnimId) cancelAnimationFrame(drawAnimId);
+    }
+
+    function drawCanvas() {
+      if (!state.result) return;
+      resizeCanvas();
+      canvasPlaceholder.style.display = 'none';
+      const ctx = shapeCanvas.getContext('2d');
+      const W = shapeCanvas.width;
+      const H = shapeCanvas.height;
+      ctx.clearRect(0, 0, W, H);
+
+      // Common style
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(14,165,233,0.9)';
+      ctx.fillStyle = 'rgba(34,197,94,0.25)';
+
+      const cx = W / 2;
+      const cy = H / 2;
+
+      // Mapping scales (approximate)
+      function toPx(value) {
+        // heuristic: scale to canvas while leaving margin
+        const margin = 40;
+        const base = Math.min(W, H) / 2 - margin;
+        // Use area mapping for rough scaling
+        const area = state.result.area || 1;
+        const scale = base / Math.sqrt(area || 1);
+        return Math.max(8, scale * value); // avoid too small
+      }
+
+      function drawCircle(rVal) {
+        const rPx = toPx(rVal);
+        ctx.beginPath();
+        ctx.arc(cx, cy, rPx, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      function drawSquare(aVal) {
+        const s = toPx(aVal);
+        const x = cx - s / 2;
+        const y = cy - s / 2;
+        ctx.beginPath();
+        ctx.rect(x, y, s, s);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      function drawRectangle(L, W) {
+        const w = toPx(W);
+        const l = toPx(L);
+        const x = cx - l / 2;
+        const y = cy - w / 2;
+        ctx.beginPath();
+        ctx.rect(x, y, l, w);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      function drawTriangle(B, H, sides) {
+        const b = toPx(B);
+        const h = toPx(H);
+        // Draw as base-centered triangle
+        const x1 = cx - b / 2;
+        const y1 = cy + h / 2;
+        const x2 = cx + b / 2;
+        const y2 = cy + h / 2;
+        const x3 = cx;
+        const y3 = cy - h / 2;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.lineTo(x3, y3);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+        if (sides && sides.length >= 2) {
+          ctx.fillStyle = 'rgba(255,255,255,0.5)';
+          ctx.font = '12px Tajawal';
+          ctx.fillText(`c=${sides[0]} d=${sides[1]}`, cx - 24, cy);
+        }
+      }
+
+      function drawParallelogram(B, H, a) {
+        const b = toPx(B);
+        const h = toPx(H);
+        const offset = a ? toPx(a) / 4 : 12; // shear
+        const x = cx - b / 2;
+        const y = cy - h / 2;
+        ctx.beginPath();
+        ctx.moveTo(x + offset, y);
+        ctx.lineTo(x + b + offset, y);
+        ctx.lineTo(x + b, y + h);
+        ctx.lineTo(x, y + h);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      function drawTrapezoid(a, b, H, sides) {
+        const A = toPx(a);
+        const B = toPx(b);
+        const h = toPx(H);
+        const xA = cx - A / 2;
+        const xB = cx - B / 2;
+        const yTop = cy - h / 2;
+        const yBot = cy + h / 2;
+        ctx.beginPath();
+        ctx.moveTo(xA, yTop);
+        ctx.lineTo(xA + A, yTop);
+        ctx.lineTo(xB + B, yBot);
+        ctx.lineTo(xB, yBot);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      function drawRhombus(d1, d2) {
+        const D1 = toPx(d1);
+        const D2 = toPx(d2);
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - D1 / 2);
+        ctx.lineTo(cx + D2 / 2, cy);
+        ctx.lineTo(cx, cy + D1 / 2);
+        ctx.lineTo(cx - D2 / 2, cy);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      function drawEllipse(a, b) {
+        const A = toPx(a);
+        const B = toPx(b);
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, A, B, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      function drawAnnulus(R, r) {
+        const Rpx = toPx(R);
+        const rpx = toPx(r);
+        ctx.beginPath();
+        ctx.arc(cx, cy, Rpx, 0, Math.PI * 2);
+        ctx.arc(cx, cy, rpx, 0, Math.PI * 2, true); // hole
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      function drawRegularPolygon(n, s) {
+        const radius = toPx(s) * 1.2;
+        ctx.beginPath();
+        for (let i = 0; i < n; i++) {
+          const angle = (Math.PI * 2 * i) / n - Math.PI / 2;
+          const x = cx + radius * Math.cos(angle);
+          const y = cy + radius * Math.sin(angle);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Draw based on shape
+      try {
+        switch (state.shape) {
+          case 'circle': drawCircle(Number(state.inputs.r)); break;
+          case 'square': drawSquare(Number(state.inputs.a)); break;
+          case 'rectangle': drawRectangle(Number(state.inputs.L), Number(state.inputs.W)); break;
+          case 'triangle': {
+            const sides = state.inputs.sides ? state.inputs.sides.split(',').map(x => Number(x.trim())).filter(x => !isNaN(x)) : null;
+            drawTriangle(Number(state.inputs.B), Number(state.inputs.H), sides);
+            break;
+          }
+          case 'parallelogram': {
+            const a = state.inputs.a ? Number(state.inputs.a.split(',')[0]) : 0;
+            drawParallelogram(Number(state.inputs.B), Number(state.inputs.H), a);
+            break;
+          }
+          case 'trapezoid': {
+            const sides = state.inputs.sides ? state.inputs.sides.split(',').map(x => Number(x.trim())).filter(x => !isNaN(x)) : null;
+            drawTrapezoid(Number(state.inputs.a), Number(state.inputs.b), Number(state.inputs.H), sides);
+            break;
+          }
+          case 'rhombus': drawRhombus(Number(state.inputs.d1), Number(state.inputs.d2)); break;
+          case 'ellipse': drawEllipse(Number(state.inputs.a), Number(state.inputs.b)); break;
+          case 'ring':
+          case 'annulus': drawAnnulus(Number(state.inputs.R), Number(state.inputs.r)); break;
+          case 'regular_polygon': drawRegularPolygon(Number(state.inputs.n), Number(state.inputs.s)); break;
+        }
+      } catch (e) {
+        // ignore draw errors
+      }
+    }
+
+    // Animate drawing path
+    function animateDraw() {
+      if (!state.result) {
+        alert('الرجاء إدخال بيانات الشكل والحساب أولاً.');
+        return;
+      }
+      resizeCanvas();
+      canvasPlaceholder.style.display = 'none';
+      const ctx = shapeCanvas.getContext('2d');
+      ctx.clearRect(0, 0, shapeCanvas.width, shapeCanvas.height);
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = 'rgba(14,165,233,1)';
+      ctx.setLineDash([6, 4]);
+
+      const W = shapeCanvas.width;
+      const H = shapeCanvas.height;
+      const cx = W / 2;
+      const cy = H / 2;
+
+      let progress = 0;
+      const duration = 1800; // ms
+      const start = performance.now();
+
+      const toPx = (value) => {
+        const margin = 40;
+        const base = Math.min(W, H) / 2 - margin;
+        const area = state.result.area || 1;
+        const scale = base / Math.sqrt(area || 1);
+        return Math.max(8, scale * value);
+      };
+
+      // Build path function
+      function buildPath(ctx) {
+        ctx.beginPath();
+        switch (state.shape) {
+          case 'circle': {
+            const r = toPx(Number(state.inputs.r));
+            ctx.arc(cx, cy, r, 0, Math.PI * 2);
+            break;
+          }
+          case 'square': {
+            const s = toPx(Number(state.inputs.a));
+            const x = cx - s / 2, y = cy - s / 2;
+            ctx.rect(x, y, s, s);
+            break;
+          }
+          case 'rectangle': {
+            const l = toPx(Number(state.inputs.L));
+            const w = toPx(Number(state.inputs.W));
+            const x = cx - l / 2, y = cy - w / 2;
+            ctx.rect(x, y, l, w);
+            break;
+          }
+          case 'triangle': {
+            const B = toPx(Number(state.inputs.B));
+            const Ht = toPx(Number(state.inputs.H));
+            ctx.moveTo(cx - B / 2, cy + Ht / 2);
+            ctx.lineTo(cx + B / 2, cy + Ht / 2);
+            ctx.lineTo(cx, cy - Ht / 2);
+            ctx.closePath();
+            break;
+          }
+          case 'parallelogram': {
+            const B = toPx(Number(state.inputs.B));
+            const Ht = toPx(Number(state.inputs.H));
+            const a = state.inputs.a ? Number(state.inputs.a.split(',')[0]) : 0;
+            const offset = a ? toPx(a) / 4 : 12;
+            const x = cx - B / 2, y = cy - Ht / 2;
+            ctx.moveTo(x + offset, y);
+            ctx.lineTo(x + B + offset, y);
+            ctx.lineTo(x + B, y + Ht);
+            ctx.lineTo(x, y + Ht);
+            ctx.closePath();
+            break;
+          }
+          case 'trapezoid': {
+            const A = toPx(Number(state.inputs.a));
+            const B = toPx(Number(state.inputs.b));
+            const h = toPx(Number(state.inputs.H));
+            const xA = cx - A / 2;
+            const xB = cx - B / 2;
+            const yTop = cy - h / 2;
+            const yBot = cy + h / 2;
+            ctx.moveTo(xA, yTop);
+            ctx.lineTo(xA + A, yTop);
+            ctx.lineTo(xB + B, yBot);
+            ctx.lineTo(xB, yBot);
+            ctx.closePath();
+            break;
+          }
+          case 'rhombus': {
+            const d1 = toPx(Number(state.inputs.d1));
+            const d2 = toPx(Number(state.inputs.d2));
+            ctx.moveTo(cx, cy - d1 / 2);
+            ctx.lineTo(cx + d2 / 2, cy);
+            ctx.lineTo(cx, cy + d1 / 2);
+            ctx.lineTo(cx - d2 / 2, cy);
+            ctx.closePath();
+            break;
+          }
+          case 'ellipse': {
+            const a = toPx(Number(state.inputs.a));
+            const b = toPx(Number(state.inputs.b));
+            ctx.ellipse(cx, cy, a, b, 0, 0, Math.PI * 2);
+            break;
+          }
+          case 'ring':
+          case 'annulus': {
+            const R = toPx(Number(state.inputs.R));
+            const r = toPx(Number(state.inputs.r));
+            ctx.arc(cx, cy, R, 0, Math.PI * 2);
+            ctx.arc(cx, cy, r, 0, Math.PI * 2, true);
+            break;
+          }
+          case 'regular_polygon': {
+            const n = Number(state.inputs.n);
+            const s = toPx(Number(state.inputs.s)) * 1.2;
+            for (let i = 0; i < n; i++) {
+              const angle = (Math.PI * 2 * i) / n - Math.PI / 2;
+              const x = cx + s * Math.cos(angle);
+              const y = cy + s * Math.sin(angle);
+              if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            break;
+          }
+        }
+      }
+
+      function step(now) {
+        const elapsed = now - start;
+        progress = Math.min(elapsed / duration, 1);
+        ctx.clearRect(0, 0, W, H);
+        buildPath(ctx);
+        // Set dash for animation
+        const length = ctx.getLineDash().reduce((a, b) => a + b, 0);
+        ctx.lineDashOffset = length * (1 - progress);
+        ctx.stroke();
+
+        if (progress < 1) {
+          drawAnimId = requestAnimationFrame(step);
+        } else {
+          ctx.setLineDash([]);
+          ctx.fillStyle = 'rgba(34,197,94,0.25)';
+          ctx.fill();
+        }
+      }
+      drawAnimId = requestAnimationFrame(step);
+    }
+
+    // Fullscreen canvas
+    function toggleFullscreen() {
+      const el = document.getElementById('canvasWrap');
+      if (!document.fullscreenElement) {
+        el.requestFullscreen?.() || el.webkitRequestFullscreen?.();
+      } else {
+        document.exitFullscreen?.() || document.webkitExitFullscreen?.();
+      }
+    }
+
+    // Three.js visualization (simple shapes)
+    let threeRenderer = null;
+    let threeScene = null;
+    let threeCamera = null;
+    let threeMesh = null;
+    let threeAnimationId = null;
+
+    function stopThree() {
+      if (threeAnimationId) cancelAnimationFrame(threeAnimationId);
+      threeAnimationId = null;
+      if (threeRenderer) {
+        threeRenderer.dispose();
+        threeRenderer = null;
+      }
+      threeCanvasContainer.innerHTML = '';
+      threePlaceholder.style.display = 'grid';
+    }
+
+    function startThree() {
+      if (!THREE) {
+        alert('Three.js لم يتم تحميله.');
+        return;
+      }
+      if (!state.result) {
+        alert('الرجاء إدخال بيانات الشكل والحساب أولاً.');
+        return;
+      }
+      stopThree();
+      threePlaceholder.style.display = 'none';
+
+      // Setup scene
+      const rect = threeCanvasContainer.getBoundingClientRect();
+      const w = rect.width || 600;
+      const h = rect.height || 300;
+
+      threeScene = new THREE.Scene();
+      threeScene.background = new THREE.Color(0x0b1224);
+
+      threeCamera = new THREE.PerspectiveCamera(50, w / h, 0.1, 1000);
+      threeCamera.position.set(0, 1.2, 4);
+
+      threeRenderer = new THREE.WebGLRenderer({ antialias: true });
+      threeRenderer.setSize(w, h);
+      threeCanvasContainer.appendChild(threeRenderer.domElement);
+
+      // Lighting
+      const light = new THREE.DirectionalLight(0xffffff, 1);
+      light.position.set(2, 3, 4);
+      threeScene.add(light);
+      threeScene.add(new THREE.AmbientLight(0x404040));
+
+      // Shape mapping (scale area to size)
+      const area = state.result.area || 1;
+      const size = Math.cbrt(area) * 0.2; // scale factor
+      const color = 0x0ea5e9;
+      const geoColor = 0x22c55e;
+
+      // Create mesh based on shape
+      function createMesh() {
+        switch (state.shape) {
+          case 'circle':
+          case 'ellipse':
+          case 'ring':
+          case 'annulus':
+          case 'regular_polygon': {
+            // Sphere or Cylinder (for ring)
+            if (state.shape === 'ring' || state.shape === 'annulus') {
+              const R = Math.max(Number(state.inputs.R || 1), 0.1);
+              const r = Math.max(Number(state.inputs.r || 0.5), 0.05);
+              const geometry = new THREE.CylinderGeometry(R, r, 0.5, 32);
+              const material = new THREE.MeshStandardMaterial({ color: geoColor, metalness: 0.2, roughness: 0.6 });
+              threeMesh = new THREE.Mesh(geometry, material);
+            } else {
+              const geometry = new THREE.SphereGeometry(size, 32, 32);
+              const material = new THREE.MeshStandardMaterial({ color, metalness: 0.3, roughness: 0.4 });
+              threeMesh = new THREE.Mesh(geometry, material);
+            }
+            break;
+          }
+          case 'square':
+          case 'rectangle':
+          case 'triangle':
+          case 'trapezoid': {
+            const geometry = new THREE.BoxGeometry(size, size, size);
+            const material = new THREE.MeshStandardMaterial({ color: 0x6366f1, metalness: 0.2, roughness: 0.6 });
+            threeMesh = new THREE.Mesh(geometry, material);
+            break;
+          }
+          case 'parallelogram':
+          case 'rhombus': {
+            const geometry = new THREE.BoxGeometry(size, size, size * 0.6);
+            const material = new THREE.MeshStandardMaterial({ color: 0xf59e0b, metalness: 0.2, roughness: 0.6 });
+            threeMesh = new THREE.Mesh(geometry, material);
+            // Tilt to suggest parallelogram
+            threeMesh.rotation.z = 0.2;
+            threeMesh.rotation.x = 0.1;
+            break;
+          }
+          default: {
+            const geometry = new THREE.TorusGeometry(size, size * 0.3, 16, 100);
+            const material = new THREE.MeshStandardMaterial({ color, metalness: 0.2, roughness: 0.7 });
+            threeMesh = new THREE.Mesh(geometry, material);
+          }
+        }
+        threeScene.add(threeMesh);
+      }
+
+      createMesh();
+
+      // Use D3 to compute animation easing
+      const duration = 3000;
+      const start = performance.now();
+
+      function animate(now) {
+        const t = Math.min((now - start) / duration, 1);
+        const ease = d3.easeCubicInOut(t);
+        if (threeMesh) {
+          threeMesh.rotation.y = ease * Math.PI * 2;
+          threeMesh.scale.set(0.5 + ease, 0.5 + ease, 0.5 + ease);
+        }
+        threeRenderer.render(threeScene, threeCamera);
+        if (t < 1) {
+          threeAnimationId = requestAnimationFrame(animate);
+        } else {
+          // Loop gently
+          threeAnimationId = requestAnimationFrame((n) => {
+            if (threeMesh) threeMesh.rotation.y += 0.01;
+            threeRenderer.render(threeScene, threeCamera);
+            threeAnimationId = requestAnimationFrame(animate);
+          });
+        }
+      }
+
+      threeAnimationId = requestAnimationFrame(animate);
+
+      // Resize handling
+      const onResize = () => {
+        const rect2 = threeCanvasContainer.getBoundingClientRect();
+        if (threeRenderer && threeCamera) {
+          threeRenderer.setSize(rect2.width, rect2.height);
+          threeCamera.aspect = rect2.width / rect2.height;
+          threeCamera.updateProjectionMatrix();
+          threeRenderer.render(threeScene, threeCamera);
+        }
+      };
+      window.addEventListener('resize', onResize);
+      // Save remove function for stop
+      stopThree._onResize = onResize;
+    }
+
+    // Event listeners
+    shapeSelect.addEventListener('change', (e) => {
+      state.shape = e.target.value;
+      renderInputs();
+    });
+    unitSelect.addEventListener('change', (e) => {
+      state.unit = e.target.value;
+    });
+    calcBtn.addEventListener('click', handleCalculate);
+    resetBtn.addEventListener('click', handleReset);
+    shareBtn.addEventListener('click', handleShare);
+    animateDrawBtn.addEventListener('click', animateDraw);
+    clearCanvasBtn.addEventListener('click', clearCanvas);
+    fullscreenBtn.addEventListener('click', toggleFullscreen);
+    start3DBtn.addEventListener('click', startThree);
+    stop3DBtn.addEventListener('click', stopThree);
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      renderInputs();
+      loadFromURL();
+      // Resize canvas initially
+      setTimeout(resizeCanvas, 200);
+    });
+
+    // Accessibility: Enter key triggers calculate in inputs
+    inputsContainer.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') handleCalculate();
+    });
+  </script>
+</body>
+
+```
+
+
+
+    
+</body>
+</html>
